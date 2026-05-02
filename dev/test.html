@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaoTI Demo</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --bg-soft: rgba(28, 31, 39, 0.82);
+      --panel: rgba(18, 20, 27, 0.88);
+      --panel-strong: rgba(13, 15, 21, 0.94);
+      --line: rgba(238, 222, 194, 0.14);
+      --text: #f4eee3;
+      --muted: #c8ba9f;
+      --accent: #f1b262;
+      --accent-strong: #ffcb88;
+      --accent-deep: #a25a26;
+      --danger: #ff8e7a;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max-width: 1080px;
+      --serif: "STSong", "Songti SC", "Noto Serif SC", serif;
+      --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(241, 178, 98, 0.15), transparent 26%),
+        radial-gradient(circle at 20% 20%, rgba(120, 93, 62, 0.15), transparent 24%),
+        linear-gradient(160deg, #0f1116 0%, #171a22 50%, #0f1014 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    body::before {
+      width: 38vw;
+      height: 38vw;
+      max-width: 520px;
+      max-height: 520px;
+      right: -8vw;
+      top: -10vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(241, 178, 98, 0.22), transparent 68%);
+      filter: blur(10px);
+    }
+
+    body::after {
+      left: -12vw;
+      bottom: -18vw;
+      width: 46vw;
+      height: 46vw;
+      max-width: 620px;
+      max-height: 620px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(83, 102, 132, 0.2), transparent 70%);
+      filter: blur(18px);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .hero {
+      padding: 18px 0 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #ffe1b5);
+      box-shadow: 0 0 18px rgba(241, 178, 98, 0.7);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 420ms ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 22%),
+        var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.04), transparent 28%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.014) 0,
+          rgba(255, 255, 255, 0.014) 10px,
+          transparent 10px,
+          transparent 24px
+        );
+      pointer-events: none;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.8fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-top: 18px;
+    }
+
+    .intro-main,
+    .intro-side,
+    .question-card,
+    .result-card,
+    .status-card {
+      padding: 28px;
+    }
+
+    .eyebrow {
+      color: var(--accent-strong);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      max-width: 10ch;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 40em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button,
+    .ghost-button,
+    .option-button {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+      font: inherit;
+    }
+
+    .button {
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent) 0%, #ffcf97 100%);
+      color: #23170b;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(241, 178, 98, 0.24);
+    }
+
+    .button:hover,
+    .ghost-button:hover,
+    .option-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button:disabled,
+    .ghost-button:disabled,
+    .option-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .ghost-button {
+      min-height: 54px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-weight: 600;
+    }
+
+    .intro-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      background:
+        radial-gradient(circle at top right, rgba(241, 178, 98, 0.14), transparent 40%),
+        var(--panel-strong);
+    }
+
+    .scene-box {
+      min-height: 240px;
+      border-radius: 22px;
+      border: 1px solid rgba(241, 178, 98, 0.18);
+      background:
+        linear-gradient(180deg, rgba(255, 206, 147, 0.12), transparent 22%),
+        linear-gradient(180deg, rgba(37, 45, 57, 0.76), rgba(18, 20, 28, 0.92));
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .scene-box::before {
+      content: "";
+      position: absolute;
+      left: 14%;
+      top: 12%;
+      width: 42%;
+      height: 58%;
+      border-radius: 22px 22px 10px 10px;
+      border: 1px solid rgba(255, 221, 174, 0.14);
+      background:
+        linear-gradient(180deg, rgba(53, 77, 112, 0.82), rgba(17, 20, 28, 0.4)),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.045) 0,
+          rgba(255, 255, 255, 0.045) 1px,
+          transparent 1px,
+          transparent 26%
+        );
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .scene-box::after {
+      content: "";
+      position: absolute;
+      right: 12%;
+      bottom: 14%;
+      width: 36%;
+      height: 24%;
+      border-radius: 999px 999px 26px 26px;
+      background:
+        radial-gradient(circle at 45% 40%, rgba(255, 207, 145, 0.72), transparent 16%),
+        linear-gradient(180deg, rgba(74, 48, 33, 0.92), rgba(33, 22, 17, 0.98));
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.3),
+        inset 0 -12px 18px rgba(0, 0, 0, 0.3);
+      transform: rotate(-8deg);
+      opacity: 0.92;
+    }
+
+    .scene-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 18em;
+      margin-left: auto;
+      margin-top: 156px;
+      text-align: right;
+      color: rgba(244, 238, 227, 0.88);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mini-label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .mini-text {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .status {
+      margin-top: 24px;
+    }
+
+    .status-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(18, 20, 27, 0.78);
+    }
+
+    .status-left {
+      display: grid;
+      gap: 8px;
+    }
+
+    .status-title {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .status-text {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .question-layout,
+    .result-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(290px, 0.7fr);
+      gap: 24px;
+      margin-top: 18px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-kicker {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .progress-count {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+    }
+
+    .progress-bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 26px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f1b262, #ffe0b5);
+      box-shadow: 0 0 22px rgba(241, 178, 98, 0.55);
+      transition: width 260ms ease;
+    }
+
+    .question-text {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.25;
+      margin-bottom: 24px;
+      text-wrap: balance;
+    }
+
+    .question-note {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .options {
+      display: grid;
+      gap: 14px;
+    }
+
+    .option-button {
+      width: 100%;
+      text-align: left;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .option-button:hover {
+      border-color: rgba(241, 178, 98, 0.36);
+      background: rgba(241, 178, 98, 0.065);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .option-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent-strong);
+      flex: 0 0 auto;
+    }
+
+    .option-copy {
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hint-box,
+    .score-box,
+    .result-side-card {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .side-title {
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .side-copy {
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .score-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .score-item {
+      display: grid;
+      gap: 6px;
+    }
+
+    .score-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .score-name {
+      color: var(--text);
+    }
+
+    .score-value {
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .score-bar {
+      position: relative;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .score-bar > span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(241, 178, 98, 0.84), rgba(255, 224, 181, 0.96));
+    }
+
+    .result-card {
+      background:
+        radial-gradient(circle at top right, rgba(241, 178, 98, 0.12), transparent 34%),
+        var(--panel);
+    }
+
+    .result-topline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .result-kicker {
+      color: var(--accent-strong);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .result-distance {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .result-title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.16;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .result-short {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(241, 178, 98, 0.1);
+      border: 1px solid rgba(241, 178, 98, 0.2);
+      color: #ffd9ad;
+      font-size: 14px;
+    }
+
+    .result-text {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .quote {
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 221, 174, 0.18);
+      background: rgba(255, 218, 170, 0.05);
+      color: #ffe2bf;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .secondary-card {
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 24px;
+    }
+
+    .secondary-title {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .secondary-name {
+      font-size: 20px;
+      font-family: var(--serif);
+      margin-bottom: 8px;
+    }
+
+    .secondary-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .empty,
+    .loading {
+      padding: 40px 28px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .intro,
+      .question-layout,
+      .result-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .scene-copy {
+        margin-top: 144px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(calc(100% - 20px), var(--max-width));
+        padding-top: 18px;
+        padding-bottom: 28px;
+      }
+
+      .intro-main,
+      .intro-side,
+      .question-card,
+      .result-card,
+      .status-card {
+        padding: 22px 18px;
+      }
+
+      .scene-box {
+        min-height: 220px;
+      }
+
+      .option-button {
+        grid-template-columns: 38px minmax(0, 1fr);
+        padding: 17px 15px;
+        gap: 12px;
+      }
+
+      .option-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+      }
+
+      .result-actions,
+      .actions {
+        flex-direction: column;
+      }
+
+      .button,
+      .ghost-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="brand">MaoTI Demo</span>
+    </section>
+
+    <section id="homeView" class="view active">
+      <div class="intro">
+        <article class="card intro-main">
+          <p class="eyebrow">你不是像猫</p>
+          <h1 class="title" id="homeTitle">你本来就是猫。</h1>
+          <p class="subtitle" id="homeSubtitle">正在确认题库气质和结果匹配逻辑，请先别急着把尾巴藏起来。</p>
+          <div class="actions">
+            <button id="startButton" class="button" type="button" disabled>正在叼来题目…</button>
+            <button id="restartButtonTop" class="ghost-button" type="button" hidden>再测一次</button>
+          </div>
+          <p class="footer-note" id="disclaimerText">本测试仅供娱乐，不具备专业心理测评效力。</p>
+        </article>
+
+        <aside class="card intro-side">
+          <div class="scene-box">
+            <p class="scene-copy">夜色、窗台、走廊、暖光和一点点猫的固执，都在等你自己承认。</p>
+          </div>
+          <div class="mini-list">
+            <div class="mini-item">
+              <span class="mini-label">这版 demo 会做什么</span>
+              <p class="mini-text">顺序答题，累计六维分数，给出一个最像你的主类型和一个次类型。</p>
+            </div>
+            <div class="mini-item">
+              <span class="mini-label">这版 demo 不做什么</span>
+              <p class="mini-text">不加分享海报、不做存档、不随机题目，先把猫格匹配跑稳。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="status">
+        <div class="card status-card">
+          <div class="status-left">
+            <p class="status-title">当前状态</p>
+            <p id="statusText" class="status-text">正在读取同目录 data.json</p>
+          </div>
+          <div id="errorText" class="error" role="alert"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="questionView" class="view">
+      <div class="question-layout">
+        <article class="card question-card">
+          <div class="progress-row">
+            <div class="progress-meta">
+              <span class="progress-kicker">答题进度</span>
+              <strong id="progressCount" class="progress-count">第 1 / 24 题</strong>
+            </div>
+            <button id="quitButton" class="ghost-button" type="button">回到首页</button>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <h2 id="questionText" class="question-text"></h2>
+          <p class="question-note">别端着。你现在不是在做心理问卷，你是在决定今晚要不要继续巡逻。</p>
+          <div id="optionsContainer" class="options"></div>
+        </article>
+
+        <aside class="card question-card">
+          <div class="hint-box">
+            <h3 class="side-title">作答方式</h3>
+            <p class="side-copy">看到哪个选项最像你会做出来的反应，就按哪个。没有标准答案，只有你自己的猫脾气。</p>
+          </div>
+          <div class="score-box">
+            <h3 class="side-title">六维即时摘要</h3>
+            <div id="scoreList" class="score-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="view">
+      <div class="result-layout">
+        <article class="card result-card">
+          <div class="result-topline">
+            <span class="result-kicker">匹配结果</span>
+            <span id="resultDistance" class="result-distance"></span>
+          </div>
+          <h2 id="resultTitle" class="result-title"></h2>
+          <p id="resultShort" class="result-short"></p>
+          <div id="tagList" class="tag-list"></div>
+          <p id="resultText" class="result-text"></p>
+          <div id="shareQuote" class="quote"></div>
+          <div class="secondary-card">
+            <p class="secondary-title">你也有一点像</p>
+            <p id="secondaryName" class="secondary-name"></p>
+            <p id="secondaryText" class="secondary-text"></p>
+          </div>
+          <div class="result-actions">
+            <button id="restartButton" class="button" type="button">再测一次</button>
+            <button id="backHomeButton" class="ghost-button" type="button">回到首页</button>
+          </div>
+          <p id="resultDisclaimer" class="footer-note"></p>
+        </article>
+
+        <aside class="card question-card">
+          <div class="result-side-card">
+            <h3 class="side-title">你的六维落点</h3>
+            <div id="resultScoreList" class="score-list"></div>
+          </div>
+          <div class="result-side-card">
+            <h3 class="side-title">匹配说明</h3>
+            <p class="side-copy">这一版按六个维度的总分与猫格原型画像做距离比较，差值越小，说明你越像那只猫。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      data: null,
+      index: 0,
+      answers: [],
+      totals: {},
+      started: false,
+    };
+
+    const homeView = document.getElementById("homeView");
+    const questionView = document.getElementById("questionView");
+    const resultView = document.getElementById("resultView");
+    const startButton = document.getElementById("startButton");
+    const restartButtonTop = document.getElementById("restartButtonTop");
+    const restartButton = document.getElementById("restartButton");
+    const quitButton = document.getElementById("quitButton");
+    const backHomeButton = document.getElementById("backHomeButton");
+    const statusText = document.getElementById("statusText");
+    const errorText = document.getElementById("errorText");
+    const homeTitle = document.getElementById("homeTitle");
+    const homeSubtitle = document.getElementById("homeSubtitle");
+    const disclaimerText = document.getElementById("disclaimerText");
+    const progressCount = document.getElementById("progressCount");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const scoreList = document.getElementById("scoreList");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultShort = document.getElementById("resultShort");
+    const tagList = document.getElementById("tagList");
+    const resultText = document.getElementById("resultText");
+    const shareQuote = document.getElementById("shareQuote");
+    const secondaryName = document.getElementById("secondaryName");
+    const secondaryText = document.getElementById("secondaryText");
+    const resultDistance = document.getElementById("resultDistance");
+    const resultDisclaimer = document.getElementById("resultDisclaimer");
+    const resultScoreList = document.getElementById("resultScoreList");
+
+    function switchView(target) {
+      [homeView, questionView, resultView].forEach((view) => {
+        view.classList.toggle("active", view === target);
+      });
+    }
+
+    function setStatus(message, isError) {
+      statusText.textContent = message;
+      errorText.textContent = isError ? message : "";
+    }
+
+    function initTotals(data) {
+      return Object.fromEntries(data.dimensions.map((dimension) => [dimension.id, 0]));
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function renderScores(container, totals, dimensions) {
+      if (!dimensions || !dimensions.length) {
+        container.innerHTML = '<p class="empty">还没有可展示的维度。</p>';
+        return;
+      }
+
+      const values = dimensions.map((dimension) => totals[dimension.id] || 0);
+      const maxAbs = Math.max(2, ...values.map((value) => Math.abs(value)));
+
+      container.innerHTML = dimensions.map((dimension) => {
+        const value = totals[dimension.id] || 0;
+        const percent = Math.max(8, Math.round((Math.abs(value) / maxAbs) * 100));
+        return `
+          <div class="score-item">
+            <div class="score-head">
+              <span class="score-name">${escapeHtml(dimension.name)}</span>
+              <span class="score-value">${value >= 0 ? "+" : ""}${value}</span>
+            </div>
+            <div class="score-bar">
+              <span style="width:${percent}%"></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderQuestion() {
+      const questions = state.data.questions || [];
+      const question = questions[state.index];
+
+      if (!question) {
+        renderResult();
+        return;
+      }
+
+      const current = state.index + 1;
+      const total = questions.length;
+      progressCount.textContent = `第 ${current} / ${total} 题`;
+      progressFill.style.width = `${(current / total) * 100}%`;
+      questionText.textContent = question.text;
+
+      optionsContainer.innerHTML = question.options.map((option) => `
+        <button class="option-button" type="button" data-option-id="${escapeHtml(option.id)}">
+          <span class="option-mark">${escapeHtml(option.id)}</span>
+          <span class="option-copy">${escapeHtml(option.text)}</span>
+        </button>
+      `).join("");
+
+      optionsContainer.querySelectorAll(".option-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const selected = question.options.find((option) => option.id === button.dataset.optionId);
+          chooseOption(question, selected);
+        });
+      });
+
+      renderScores(scoreList, state.totals, state.data.dimensions);
+    }
+
+    function chooseOption(question, option) {
+      if (!option) {
+        return;
+      }
+
+      state.answers.push({
+        questionId: question.id,
+        optionId: option.id,
+      });
+
+      const updates = option.scores || {};
+      Object.keys(state.totals).forEach((key) => {
+        const delta = Number.isFinite(updates[key]) ? updates[key] : 0;
+        state.totals[key] += delta;
+      });
+
+      state.index += 1;
+      if (state.index >= state.data.questions.length) {
+        renderResult();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function computeMatches() {
+      const dimensions = state.data.dimensions || [];
+      const archetypes = state.data.archetypes || [];
+
+      return archetypes
+        .map((archetype) => {
+          const distance = dimensions.reduce((sum, dimension) => {
+            const userValue = state.totals[dimension.id] || 0;
+            const targetValue = archetype.scores?.[dimension.id] || 0;
+            return sum + Math.abs(userValue - targetValue);
+          }, 0);
+
+          return {
+            archetype,
+            distance,
+          };
+        })
+        .sort((left, right) => left.distance - right.distance);
+    }
+
+    function renderResult() {
+      const matches = computeMatches();
+      const primary = matches[0];
+      const secondary = matches[1];
+
+      if (!primary) {
+        resultTitle.textContent = "还没有结果";
+        resultShort.textContent = "题库或原型数据似乎还没准备好。";
+        tagList.innerHTML = "";
+        resultText.textContent = "";
+        shareQuote.textContent = "";
+        secondaryName.textContent = "";
+        secondaryText.textContent = "";
+        resultDistance.textContent = "";
+        renderScores(resultScoreList, state.totals, state.data.dimensions || []);
+        switchView(resultView);
+        return;
+      }
+
+      const main = primary.archetype;
+      resultTitle.textContent = `你是 ${main.name}`;
+      resultShort.textContent = main.short_description || `${main.cat_type || "这只猫"}大概已经把你看透了。`;
+      tagList.innerHTML = (main.tags || []).slice(0, 3).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+      resultText.textContent = main.full_description || "";
+      shareQuote.textContent = main.share_text ? `“${main.share_text}”` : "";
+      resultDistance.textContent = `与猫格原型的距离值：${primary.distance}`;
+      resultDisclaimer.textContent = state.data.project?.disclaimer || "";
+
+      if (secondary) {
+        secondaryName.textContent = secondary.archetype.name;
+        secondaryText.textContent = secondary.archetype.short_description || secondary.archetype.full_description || "";
+      } else {
+        secondaryName.textContent = "这次只有你最像你自己";
+        secondaryText.textContent = "次类型暂时没有足够接近的匹配。";
+      }
+
+      renderScores(resultScoreList, state.totals, state.data.dimensions);
+      restartButtonTop.hidden = false;
+      switchView(resultView);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function beginTest() {
+      if (!state.data) {
+        return;
+      }
+
+      state.started = true;
+      state.index = 0;
+      state.answers = [];
+      state.totals = initTotals(state.data);
+      renderQuestion();
+      switchView(questionView);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backHome() {
+      switchView(homeView);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function loadData() {
+      setStatus("正在读取同目录 data.json", false);
+
+      try {
+        const response = await fetch("./data.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (!data?.questions?.length || !data?.archetypes?.length || !data?.dimensions?.length) {
+          throw new Error("data.json 缺少必要字段");
+        }
+
+        state.data = data;
+        state.totals = initTotals(data);
+
+        homeTitle.textContent = `测测你是哪种猫格`;
+        homeSubtitle.textContent = data.project?.description || "不是你像猫，是你本来就是猫。";
+        disclaimerText.textContent = data.project?.disclaimer || "";
+        startButton.disabled = false;
+        startButton.textContent = `开始测试`;
+        setStatus(`题库已就位：${data.questions.length} 题，${data.archetypes.length} 个猫格原型`, false);
+        renderScores(scoreList, state.totals, data.dimensions);
+      } catch (error) {
+        startButton.disabled = true;
+        startButton.textContent = "读取失败";
+        const message = [
+          "没能读取 ./data.json。",
+          "如果你是直接双击打开 file:// 页面，浏览器可能会拦住 fetch。",
+          "请改用本地静态服务打开，例如在 dev 目录运行 `python -m http.server` 后再访问。",
+          `错误信息：${error.message}`,
+        ].join("\n");
+        setStatus(message, true);
+      }
+    }
+
+    startButton.addEventListener("click", beginTest);
+    restartButton.addEventListener("click", beginTest);
+    restartButtonTop.addEventListener("click", beginTest);
+    quitButton.addEventListener("click", backHome);
+    backHomeButton.addEventListener("click", backHome);
+
+    loadData();
+  </script>
+</body>
+</html>

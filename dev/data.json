@@ -1,0 +1,934 @@
+{
+  "project": {
+    "name": "MaoTI",
+    "version": "v1",
+    "language": "zh-CN",
+    "description": "一款以“假如你本来就是一只猫”为设定的娱乐型人格测试，结果形式为“性格特征 + 猫类型”。",
+    "disclaimer": "本测试仅供娱乐，不具备专业心理测评效力。结果偏向猫格气质映射，请勿用于严肃判断自己或他人。"
+  },
+  "dimensions": [
+    {
+      "id": "AFF",
+      "name": "亲近方式",
+      "high_label": "主动亲近",
+      "low_label": "谨慎靠近"
+    },
+    {
+      "id": "BND",
+      "name": "边界感",
+      "high_label": "边界明确",
+      "low_label": "容易接纳"
+    },
+    {
+      "id": "TER",
+      "name": "领地意识",
+      "high_label": "领地意识强",
+      "low_label": "适应性强"
+    },
+    {
+      "id": "RHY",
+      "name": "活动节律",
+      "high_label": "夜间活跃",
+      "low_label": "规律舒展"
+    },
+    {
+      "id": "EMO",
+      "name": "情绪表达",
+      "high_label": "情绪外显",
+      "low_label": "情绪内收"
+    },
+    {
+      "id": "TRU",
+      "name": "信任建立速度",
+      "high_label": "慢热观察",
+      "low_label": "快速信任"
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "mao_01",
+      "name": "喜欢深夜巡逻的狸花猫",
+      "cat_type": "狸花猫",
+      "tags": ["领地意识强", "慢热", "夜间活跃"],
+      "share_text": "表面上你只是路过，实际上你已经巡逻三圈了。",
+      "short_description": "你不急着靠近世界，但会把一切都看在眼里。",
+      "full_description": "你白天看起来不太爱动，实际只是把精力留到了晚上。等人类安静下来，你才开始巡视窗台、门口、走廊和每一个你觉得有必要确认的角落。你不喜欢太闹的亲近方式，也不会轻易把信任交出去，但你对环境和关系都很敏感。一旦认定这是你的地盘、你的人，你会用自己的方式守着。",
+      "scores": {
+        "AFF": -1,
+        "BND": 2,
+        "TER": 2,
+        "RHY": 2,
+        "EMO": -1,
+        "TRU": 2
+      }
+    },
+    {
+      "id": "mao_02",
+      "name": "晒到暖和就翻面的橘猫",
+      "cat_type": "橘猫",
+      "tags": ["松弛", "情绪外显", "好哄"],
+      "share_text": "只要太阳够好，很多事情都可以先不计较。",
+      "short_description": "你很懂得享受舒服，也很愿意把开心表现出来。",
+      "full_description": "你不靠紧绷证明自己，舒服才是你最重要的秩序。只要环境安全、关系稳定，你就会立刻进入松弛状态，晒太阳、伸懒腰、翻个面，把日子过成一团暖洋洋的毛。你不怎么隐藏情绪，喜欢就是喜欢，不爽就是不爽，但来得快也去得快。你不是没有边界，只是你更愿意把精力留给让自己开心的事情。",
+      "scores": {
+        "AFF": 1,
+        "BND": -1,
+        "TER": 0,
+        "RHY": -2,
+        "EMO": 2,
+        "TRU": -1
+      }
+    },
+    {
+      "id": "mao_03",
+      "name": "先躲起来再慢慢靠近的长毛白猫",
+      "cat_type": "长毛白猫",
+      "tags": ["敏感", "谨慎", "慢热"],
+      "share_text": "你不是冷淡，你只是需要先确认这个世界会不会突然太吵。",
+      "short_description": "你对靠近这件事很认真，不会随便给出信任。",
+      "full_description": "你对环境变化、人类情绪和突如其来的热情都很敏感。面对陌生的一切，你的第一反应通常不是靠近，而是先退到一个能看清局势的位置。你不喜欢被催促，也不喜欢别人把你的沉默误会成无所谓。事实上，你只是需要更多时间去确认安全。一旦确认没有威胁，你会以很轻、很慢、但很真实的方式靠近。",
+      "scores": {
+        "AFF": -2,
+        "BND": 1,
+        "TER": 0,
+        "RHY": 0,
+        "EMO": -1,
+        "TRU": 2
+      }
+    },
+    {
+      "id": "mao_04",
+      "name": "只在心情好时营业的黑猫",
+      "cat_type": "黑猫",
+      "tags": ["自主性强", "边界清晰", "神秘"],
+      "share_text": "你可以靠近，但得在我愿意的时候。",
+      "short_description": "你不拒绝关系，但关系不能跳过你的许可。",
+      "full_description": "你身上有一种很明确的自主性。你不是故意疏离，也不是为了显得难懂，只是你对自己的节奏有很强的掌控欲。别人热情不代表你必须回应，别人期待也不代表你要马上配合。你愿意给出的关注很珍贵，因为那一定是出于真实意愿，而不是场面、不是习惯、也不是妥协。心情好时你会靠近，心情一般时你会安静退场，这就是你的秩序。",
+      "scores": {
+        "AFF": -1,
+        "BND": 2,
+        "TER": 1,
+        "RHY": 1,
+        "EMO": -2,
+        "TRU": 1
+      }
+    },
+    {
+      "id": "mao_05",
+      "name": "看似冷淡却总在附近的奶牛猫",
+      "cat_type": "奶牛猫",
+      "tags": ["陪伴型", "克制", "稳定"],
+      "share_text": "你不一定说很多，但你会一直在可见范围内。",
+      "short_description": "你不是高调表达爱的人，但你会持续出现。",
+      "full_description": "你不擅长把情感做成很热烈的样子，也不喜欢表演式亲密。比起冲上去贴贴，你更习惯待在对方附近，用一种看似平静的方式参与彼此的生活。你不一定总说想念，不一定总要确认关系，但你会在关键时刻出现，也会默默留意对方的状态。你给人的安全感来自稳定，而不是强烈。",
+      "scores": {
+        "AFF": 0,
+        "BND": 0,
+        "TER": 0,
+        "RHY": -1,
+        "EMO": -1,
+        "TRU": 0
+      }
+    },
+    {
+      "id": "mao_06",
+      "name": "一边炸毛一边观察局势的玳瑁猫",
+      "cat_type": "玳瑁猫",
+      "tags": ["警惕", "反应快", "情绪明显"],
+      "share_text": "你先防御，不代表你没有在认真判断。",
+      "short_description": "你不是脾气差，你只是反应比别人更快。",
+      "full_description": "你对外界刺激的反应速度很快，很多时候别人刚意识到气氛不对，你已经开始进入防御状态。你不喜欢失控，也不喜欢被突然闯入自己的节奏，所以常常会先竖起毛、亮出态度，再决定要不要缓和。你的情绪不算难懂，因为基本都写在脸上。真正了解你的人会知道，你的锋利不是恶意，而是一种过于清醒的自我保护。",
+      "scores": {
+        "AFF": -1,
+        "BND": 2,
+        "TER": 1,
+        "RHY": 1,
+        "EMO": 2,
+        "TRU": 1
+      }
+    },
+    {
+      "id": "mao_07",
+      "name": "对熟人特别双标的布偶猫",
+      "cat_type": "布偶猫",
+      "tags": ["偏爱明显", "对内依赖", "对外克制"],
+      "share_text": "我不是对所有人都软，我只是对自己人不设防。",
+      "short_description": "你对世界有礼貌，对喜欢的人有明显偏心。",
+      "full_description": "你不是毫无边界地柔软，而是会把柔软留给真正靠近的人。面对陌生关系，你通常维持得体、克制、甚至略有距离；但一旦进入熟人范围，你会立刻换一套系统，变得依赖、放松、好说话，甚至偶尔任性。你很懂关系里的差别待遇，也不觉得这样有什么问题。你对谁营业、营业到什么程度，始终分得很清楚。",
+      "scores": {
+        "AFF": 1,
+        "BND": 0,
+        "TER": -1,
+        "RHY": -1,
+        "EMO": 1,
+        "TRU": 1
+      }
+    },
+    {
+      "id": "mao_08",
+      "name": "把沙发当王座的英短猫",
+      "cat_type": "英短猫",
+      "tags": ["稳定", "自尊", "统治感"],
+      "share_text": "你不需要抢位置，因为你默认自己本来就有位置。",
+      "short_description": "你很少慌，也不喜欢做无谓的证明。",
+      "full_description": "你身上有一种低耗能但很稳定的存在感。你不热衷争抢，也不喜欢为了获得关注而主动表演，但你天然带着一种‘这里应该有我的位置’的笃定。你对自己的判断很信任，不爱被打乱节奏，也不太愿意向外界解释太多。你不是懒得生活，你只是知道什么值得动、什么不值得。",
+      "scores": {
+        "AFF": -1,
+        "BND": 1,
+        "TER": 1,
+        "RHY": -2,
+        "EMO": -1,
+        "TRU": 0
+      }
+    },
+    {
+      "id": "mao_09",
+      "name": "到点准时出现的三花猫",
+      "cat_type": "三花猫",
+      "tags": ["规律", "现实", "节奏感强"],
+      "share_text": "你看起来随意，实际上对很多事都很有数。",
+      "short_description": "你不一定爱控制别人，但很会控制自己的节奏。",
+      "full_description": "你平时看起来松松的，好像什么都无所谓，实际上你对生活的节奏很有把握。什么时候该出现、什么时候该吃饭、什么时候该退场，你心里基本都有数。你不是最热烈的那种存在，但你非常稳定，很少被情绪带着乱跑。别人以为你随缘，其实你只是把重要的秩序藏得比较自然。",
+      "scores": {
+        "AFF": 0,
+        "BND": 0,
+        "TER": 1,
+        "RHY": -2,
+        "EMO": -1,
+        "TRU": -1
+      }
+    },
+    {
+      "id": "mao_10",
+      "name": "爱把东西拨下去试试的暹罗猫",
+      "cat_type": "暹罗猫",
+      "tags": ["好奇", "试探欲强", "表达欲强"],
+      "share_text": "世界要有反馈，生活才算有意思。",
+      "short_description": "你不喜欢无聊，会主动制造一点动静来确认世界在回应你。",
+      "full_description": "你对安静无事的生活耐心有限。只要环境太平、关系太稳、东西太整齐，你就会忍不住想伸爪子碰一下，看看会发生什么。你不是故意惹事，你只是需要反馈，需要互动，需要确认自己的动作会在世界上留下痕迹。你表达欲强、反应快、好奇心重，很多时候你不是在破坏秩序，而是在测试秩序。",
+      "scores": {
+        "AFF": 1,
+        "BND": -1,
+        "TER": -1,
+        "RHY": 1,
+        "EMO": 2,
+        "TRU": -1
+      }
+    },
+    {
+      "id": "mao_11",
+      "name": "被摸两下就翻肚皮的橘白猫",
+      "cat_type": "橘白猫",
+      "tags": ["容易亲近", "快乐来得快", "信任建立快"],
+      "share_text": "你和世界建立连接的速度，经常快到别人来不及反应。",
+      "short_description": "你很容易进入开心状态，也很愿意把善意先给出去。",
+      "full_description": "你对外界的防备并不重，只要对方没有明显恶意，你通常愿意先试着靠近。你很容易被好意打动，也很容易因为一点点舒服和温柔就迅速松下来。你不是没有边界，只是你更相信关系可以从善意开始，而不是从提防开始。和你相处会让人觉得轻松，因为你的信任感本身就很有感染力。",
+      "scores": {
+        "AFF": 2,
+        "BND": -2,
+        "TER": -1,
+        "RHY": -1,
+        "EMO": 1,
+        "TRU": -2
+      }
+    },
+    {
+      "id": "mao_12",
+      "name": "趴在高处静静看人的狮子猫",
+      "cat_type": "狮子猫",
+      "tags": ["观察者", "抽离感", "内核稳定"],
+      "share_text": "你不是不参与，你只是不急着下场。",
+      "short_description": "你习惯站在更高一点的位置看清局势，再决定要不要靠近。",
+      "full_description": "你很少被眼前的热闹立刻卷进去。比起马上表态、马上靠近、马上投入，你更擅长先观察。你会把人的反应、环境的变化、关系里的微妙信号都收入眼底，然后再决定自己以什么姿态出现。你身上有一种安静的抽离感，不是冷漠，而是一种不轻易失去重心的稳定。你不需要时时刻刻都在中心位置，也依然很有存在感。",
+      "scores": {
+        "AFF": -1,
+        "BND": 1,
+        "TER": 0,
+        "RHY": 0,
+        "EMO": -2,
+        "TRU": 1
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "text": "当陌生的人类想摸你，你会：",
+      "dimension_primary": "TRU",
+      "dimension_secondary": "AFF",
+      "options": [
+        {
+          "id": "A",
+          "text": "先让他摸一下，觉得手法还行再决定要不要继续",
+          "scores": { "TRU": 0, "AFF": 0, "BND": 0 }
+        },
+        {
+          "id": "B",
+          "text": "立刻躲开，退到你觉得安全的位置再看他",
+          "scores": { "TRU": 2, "AFF": -1, "BND": 1 }
+        },
+        {
+          "id": "C",
+          "text": "不仅不躲，还主动把头递过去蹭两下",
+          "scores": { "TRU": -2, "AFF": 2, "BND": -1 }
+        },
+        {
+          "id": "D",
+          "text": "站着不动，但眼神已经在警告：你最好适可而止",
+          "scores": { "TRU": 1, "AFF": -1, "BND": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "text": "你刚找到一个晒太阳的绝佳位置，结果有人类也想坐过来，你会：",
+      "dimension_primary": "TER",
+      "dimension_secondary": "BND",
+      "options": [
+        {
+          "id": "A",
+          "text": "立刻换地方，懒得争",
+          "scores": { "TER": -2, "BND": -1 }
+        },
+        {
+          "id": "B",
+          "text": "不动，默认这个位置现在归你",
+          "scores": { "TER": 2, "BND": 1 }
+        },
+        {
+          "id": "C",
+          "text": "挪一点，但会保持身体接触范围内的控制权",
+          "scores": { "TER": 1, "BND": 1 }
+        },
+        {
+          "id": "D",
+          "text": "先看他值不值得你让位",
+          "scores": { "TER": 1, "BND": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "text": "半夜家里安静了，你通常会：",
+      "dimension_primary": "RHY",
+      "dimension_secondary": "TER",
+      "options": [
+        {
+          "id": "A",
+          "text": "精神起来，开始巡视每个角落",
+          "scores": { "RHY": 2, "TER": 1 }
+        },
+        {
+          "id": "B",
+          "text": "找个舒服的地方继续睡",
+          "scores": { "RHY": -2 }
+        },
+        {
+          "id": "C",
+          "text": "跑去看看窗外有没有值得关注的东西",
+          "scores": { "RHY": 1, "TER": 0 }
+        },
+        {
+          "id": "D",
+          "text": "去确认一下人类是不是还活着",
+          "scores": { "RHY": 1, "AFF": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "text": "你喜欢的人类回家了，你更可能：",
+      "dimension_primary": "AFF",
+      "dimension_secondary": "TRU",
+      "options": [
+        {
+          "id": "A",
+          "text": "装作不在意，等他主动来找你",
+          "scores": { "AFF": -1, "BND": 1 }
+        },
+        {
+          "id": "B",
+          "text": "远远看着，确认状态没问题再靠近",
+          "scores": { "AFF": -1, "TRU": 1 }
+        },
+        {
+          "id": "C",
+          "text": "立刻走过去蹭他，顺便发出一点声音",
+          "scores": { "AFF": 2, "TRU": -1, "EMO": 1 }
+        },
+        {
+          "id": "D",
+          "text": "在他附近待着，但不一定给摸",
+          "scores": { "AFF": 0, "TRU": 0 }
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "text": "房间里来了从没见过的新客人，你的第一反应是：",
+      "dimension_primary": "TRU",
+      "dimension_secondary": "BND",
+      "options": [
+        {
+          "id": "A",
+          "text": "消失",
+          "scores": { "TRU": 2, "BND": 1 }
+        },
+        {
+          "id": "B",
+          "text": "盯着看，评估威胁等级",
+          "scores": { "TRU": 1, "BND": 1 }
+        },
+        {
+          "id": "C",
+          "text": "过去闻闻，看看有没有意思",
+          "scores": { "TRU": -2, "AFF": 1 }
+        },
+        {
+          "id": "D",
+          "text": "不过去，但会保持能随时观察的位置",
+          "scores": { "TRU": 1, "BND": 0 }
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "text": "你饿了，但人类还没到放饭时间，你会：",
+      "dimension_primary": "EMO",
+      "dimension_secondary": "AFF",
+      "options": [
+        {
+          "id": "A",
+          "text": "默默等，反正迟早会有",
+          "scores": { "EMO": -2 }
+        },
+        {
+          "id": "B",
+          "text": "在他面前反复出现，给点压力",
+          "scores": { "EMO": 1, "AFF": 0 }
+        },
+        {
+          "id": "C",
+          "text": "直接叫，叫到他懂为止",
+          "scores": { "EMO": 2, "AFF": 1 }
+        },
+        {
+          "id": "D",
+          "text": "先试着自己找有没有别的吃的",
+          "scores": { "EMO": 0, "TER": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "text": "有人类正在难过，你会：",
+      "dimension_primary": "AFF",
+      "dimension_secondary": "EMO",
+      "options": [
+        {
+          "id": "A",
+          "text": "靠近一点，但不打扰",
+          "scores": { "AFF": 1, "EMO": -1 }
+        },
+        {
+          "id": "B",
+          "text": "跳到旁边陪着，允许他摸",
+          "scores": { "AFF": 2, "TRU": -1 }
+        },
+        {
+          "id": "C",
+          "text": "看一眼，觉得这种事他应该自己处理",
+          "scores": { "AFF": -2, "BND": 1 }
+        },
+        {
+          "id": "D",
+          "text": "表面路过，实际在观察后续",
+          "scores": { "AFF": 0, "EMO": -1, "TRU": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "text": "新的纸箱被搬进家里，你会：",
+      "dimension_primary": "TER",
+      "dimension_secondary": "TRU",
+      "options": [
+        {
+          "id": "A",
+          "text": "立刻进去，这是属于猫的权利",
+          "scores": { "TER": 1, "TRU": -1 }
+        },
+        {
+          "id": "B",
+          "text": "先围着转两圈，确认安全再说",
+          "scores": { "TER": 0, "TRU": 1 }
+        },
+        {
+          "id": "C",
+          "text": "不感兴趣，你有更固定的地盘",
+          "scores": { "TER": 2, "TRU": 0 }
+        },
+        {
+          "id": "D",
+          "text": "把它拨一拨、踩一踩、试探一下",
+          "scores": { "TER": 0, "EMO": 1, "TRU": -1 }
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "text": "人类突然很热情地抱起你，你更可能：",
+      "dimension_primary": "BND",
+      "dimension_secondary": "TRU",
+      "options": [
+        {
+          "id": "A",
+          "text": "当场僵住，内心已经扣分",
+          "scores": { "BND": 1, "TRU": 1 }
+        },
+        {
+          "id": "B",
+          "text": "挣开，落地后迅速整理情绪",
+          "scores": { "BND": 2, "EMO": 1 }
+        },
+        {
+          "id": "C",
+          "text": "先忍一下，看他多久能识相放手",
+          "scores": { "BND": 1, "EMO": -1 }
+        },
+        {
+          "id": "D",
+          "text": "如果是熟人就算了，陌生人不行",
+          "scores": { "BND": 0, "TRU": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "你和另一只猫共享空间时，你更像：",
+      "dimension_primary": "TER",
+      "dimension_secondary": "BND",
+      "options": [
+        {
+          "id": "A",
+          "text": "互不打扰，各走各的",
+          "scores": { "TER": 0, "BND": 1 }
+        },
+        {
+          "id": "B",
+          "text": "表面无事，实际很在意地盘分界",
+          "scores": { "TER": 2, "BND": 1 }
+        },
+        {
+          "id": "C",
+          "text": "先试探一下谁更懂规矩",
+          "scores": { "TER": 1, "EMO": 1 }
+        },
+        {
+          "id": "D",
+          "text": "只要对方不烦，你可以接受一起待着",
+          "scores": { "TER": -1, "BND": -1, "AFF": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "text": "当你做错事被人类发现，你会：",
+      "dimension_primary": "EMO",
+      "dimension_secondary": "BND",
+      "options": [
+        {
+          "id": "A",
+          "text": "立刻跑",
+          "scores": { "EMO": 1, "TRU": 1 }
+        },
+        {
+          "id": "B",
+          "text": "假装不是你干的",
+          "scores": { "EMO": -1, "BND": 1 }
+        },
+        {
+          "id": "C",
+          "text": "看着他，仿佛在说：所以呢",
+          "scores": { "EMO": -1, "BND": 2 }
+        },
+        {
+          "id": "D",
+          "text": "过一会儿再若无其事地回来",
+          "scores": { "EMO": 0, "TRU": 0 }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "text": "如果今天一整天都没人打扰你，最理想的状态是：",
+      "dimension_primary": "RHY",
+      "dimension_secondary": "AFF",
+      "options": [
+        {
+          "id": "A",
+          "text": "有固定节奏地吃、睡、晒太阳",
+          "scores": { "RHY": -2 }
+        },
+        {
+          "id": "B",
+          "text": "自己安静待着，偶尔巡视",
+          "scores": { "RHY": 1, "AFF": -1 }
+        },
+        {
+          "id": "C",
+          "text": "想靠近谁就靠近，不想营业就消失",
+          "scores": { "RHY": 0, "BND": 1 }
+        },
+        {
+          "id": "D",
+          "text": "到处看看，给生活找点新鲜事",
+          "scores": { "RHY": 1, "EMO": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "text": "家里突然出现一个你没见过的大动静，你会：",
+      "dimension_primary": "TRU",
+      "dimension_secondary": "EMO",
+      "options": [
+        {
+          "id": "A",
+          "text": "先躲起来，等一切恢复正常再说",
+          "scores": { "TRU": 2, "EMO": -1 }
+        },
+        {
+          "id": "B",
+          "text": "躲是要躲的，但也得找个位置继续偷看",
+          "scores": { "TRU": 1, "EMO": 0 }
+        },
+        {
+          "id": "C",
+          "text": "过去确认到底是什么，顺便闻一下",
+          "scores": { "TRU": -2, "EMO": 1 }
+        },
+        {
+          "id": "D",
+          "text": "先炸毛，再看值不值得继续炸",
+          "scores": { "TRU": 1, "EMO": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "text": "你最喜欢人类怎么表达喜欢你：",
+      "dimension_primary": "AFF",
+      "dimension_secondary": "BND",
+      "options": [
+        {
+          "id": "A",
+          "text": "别太突然，安静地待在我附近就行",
+          "scores": { "AFF": 0, "BND": 1 }
+        },
+        {
+          "id": "B",
+          "text": "过来摸摸我，但动作得轻一点",
+          "scores": { "AFF": 1, "BND": 0 }
+        },
+        {
+          "id": "C",
+          "text": "直接夸我、抱我、关注我，我吃这套",
+          "scores": { "AFF": 2, "BND": -1, "EMO": 1 }
+        },
+        {
+          "id": "D",
+          "text": "把我需要的都准备好，比口头示好更有用",
+          "scores": { "AFF": -1, "BND": 0, "TER": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "text": "你对‘固定位置’这件事的态度更像：",
+      "dimension_primary": "TER",
+      "dimension_secondary": "RHY",
+      "options": [
+        {
+          "id": "A",
+          "text": "我有几个常待点位，轻易不换",
+          "scores": { "TER": 2, "RHY": -1 }
+        },
+        {
+          "id": "B",
+          "text": "哪个地方今天舒服，我就去哪儿",
+          "scores": { "TER": -1, "RHY": 0 }
+        },
+        {
+          "id": "C",
+          "text": "我会巡着待，不同时间对应不同点位",
+          "scores": { "TER": 1, "RHY": 1 }
+        },
+        {
+          "id": "D",
+          "text": "只要能观察全局，位置本身不重要",
+          "scores": { "TER": 0, "TRU": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "text": "被误会的时候，你更像哪只猫：",
+      "dimension_primary": "EMO",
+      "dimension_secondary": "BND",
+      "options": [
+        {
+          "id": "A",
+          "text": "懒得解释，反正懂我的自然会懂",
+          "scores": { "EMO": -2, "BND": 1 }
+        },
+        {
+          "id": "B",
+          "text": "会不爽，但通常先忍着",
+          "scores": { "EMO": -1, "BND": 0 }
+        },
+        {
+          "id": "C",
+          "text": "立刻表现出来，让全世界知道你不高兴",
+          "scores": { "EMO": 2, "BND": 1 }
+        },
+        {
+          "id": "D",
+          "text": "表面没事，之后会默默拉开一点距离",
+          "scores": { "EMO": -1, "BND": 2 }
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "text": "你和人类建立亲近关系通常需要：",
+      "dimension_primary": "TRU",
+      "dimension_secondary": "AFF",
+      "options": [
+        {
+          "id": "A",
+          "text": "几次稳定见面，我就会开始放松",
+          "scores": { "TRU": -1, "AFF": 1 }
+        },
+        {
+          "id": "B",
+          "text": "得看他会不会尊重我的节奏",
+          "scores": { "TRU": 1, "BND": 1 }
+        },
+        {
+          "id": "C",
+          "text": "很久，我不轻易认人",
+          "scores": { "TRU": 2, "AFF": -1 }
+        },
+        {
+          "id": "D",
+          "text": "其实挺快，只要我觉得他顺眼",
+          "scores": { "TRU": -2, "AFF": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "text": "如果有人类总想打乱你的作息，你会：",
+      "dimension_primary": "BND",
+      "dimension_secondary": "RHY",
+      "options": [
+        {
+          "id": "A",
+          "text": "不配合，继续按自己的节奏来",
+          "scores": { "BND": 2, "RHY": 1 }
+        },
+        {
+          "id": "B",
+          "text": "表面配合，心里记账",
+          "scores": { "BND": 1, "EMO": -1 }
+        },
+        {
+          "id": "C",
+          "text": "问题不大，反正也可以看看会发生什么",
+          "scores": { "BND": -1, "RHY": 0 }
+        },
+        {
+          "id": "D",
+          "text": "只要是我喜欢的人类，偶尔乱一点也能接受",
+          "scores": { "BND": -1, "AFF": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "text": "窗外有风吹草动时，你最可能：",
+      "dimension_primary": "RHY",
+      "dimension_secondary": "TRU",
+      "options": [
+        {
+          "id": "A",
+          "text": "迅速进入观察模式，盯很久",
+          "scores": { "RHY": 1, "TRU": 1 }
+        },
+        {
+          "id": "B",
+          "text": "看两眼就算了，继续睡",
+          "scores": { "RHY": -2, "TRU": -1 }
+        },
+        {
+          "id": "C",
+          "text": "立刻想靠近窗边，最好还能再看清一点",
+          "scores": { "RHY": 2, "TRU": -1 }
+        },
+        {
+          "id": "D",
+          "text": "先听动静，再决定要不要起身",
+          "scores": { "RHY": 0, "TRU": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "text": "你最像哪种‘被偏爱’的反应：",
+      "dimension_primary": "AFF",
+      "dimension_secondary": "TRU",
+      "options": [
+        {
+          "id": "A",
+          "text": "表面淡定，实际上会悄悄靠近更多一点",
+          "scores": { "AFF": 0, "TRU": 0 }
+        },
+        {
+          "id": "B",
+          "text": "会明显双标，对别人和对他完全两套系统",
+          "scores": { "AFF": 1, "TRU": -1, "BND": 0 }
+        },
+        {
+          "id": "C",
+          "text": "会直接开心，连尾巴节奏都不一样",
+          "scores": { "AFF": 2, "EMO": 2, "TRU": -1 }
+        },
+        {
+          "id": "D",
+          "text": "会更放松一点，但依旧保留自己的边界",
+          "scores": { "AFF": 1, "BND": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "text": "你更喜欢用哪种方式确认安全感：",
+      "dimension_primary": "TER",
+      "dimension_secondary": "TRU",
+      "options": [
+        {
+          "id": "A",
+          "text": "有熟悉的位置、熟悉的路线、熟悉的味道",
+          "scores": { "TER": 2, "TRU": 1 }
+        },
+        {
+          "id": "B",
+          "text": "只要喜欢的人类在附近就可以",
+          "scores": { "TER": -1, "AFF": 2, "TRU": -1 }
+        },
+        {
+          "id": "C",
+          "text": "知道任何时候我都能自己躲开",
+          "scores": { "TER": 1, "BND": 2 }
+        },
+        {
+          "id": "D",
+          "text": "没什么固定条件，我适应得还算快",
+          "scores": { "TER": -2, "TRU": -1 }
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "text": "当你心情很好时，通常会：",
+      "dimension_primary": "EMO",
+      "dimension_secondary": "AFF",
+      "options": [
+        {
+          "id": "A",
+          "text": "还是和平时差不多，只是更愿意待在附近",
+          "scores": { "EMO": -1, "AFF": 1 }
+        },
+        {
+          "id": "B",
+          "text": "会主动蹭、主动靠近，状态特别明显",
+          "scores": { "EMO": 2, "AFF": 2 }
+        },
+        {
+          "id": "C",
+          "text": "会开始满屋子乱转，想找点东西玩",
+          "scores": { "EMO": 1, "RHY": 1 }
+        },
+        {
+          "id": "D",
+          "text": "找个舒服位置摊开，谁看都知道你现在很满意",
+          "scores": { "EMO": 1, "RHY": -1 }
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "text": "如果今天必须和不熟的人类相处很久，你会：",
+      "dimension_primary": "TRU",
+      "dimension_secondary": "BND",
+      "options": [
+        {
+          "id": "A",
+          "text": "尽量保持低存在感，减少接触",
+          "scores": { "TRU": 2, "BND": 1 }
+        },
+        {
+          "id": "B",
+          "text": "先观察一阵，再决定要不要回应",
+          "scores": { "TRU": 1, "BND": 0 }
+        },
+        {
+          "id": "C",
+          "text": "顺其自然，只要他别太冒犯就行",
+          "scores": { "TRU": -1, "BND": -1 }
+        },
+        {
+          "id": "D",
+          "text": "说不定还挺有意思，我愿意试着互动一下",
+          "scores": { "TRU": -2, "AFF": 1 }
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "text": "下面哪句话最像你作为一只猫的生存哲学：",
+      "dimension_primary": "composite",
+      "dimension_secondary": "composite",
+      "options": [
+        {
+          "id": "A",
+          "text": "先看清楚，再靠近也不迟",
+          "scores": { "TRU": 2, "AFF": -1 }
+        },
+        {
+          "id": "B",
+          "text": "舒服最重要，其他都可以往后放",
+          "scores": { "RHY": -2, "EMO": 1 }
+        },
+        {
+          "id": "C",
+          "text": "地盘、节奏、边界，一个都不能乱",
+          "scores": { "TER": 2, "BND": 2 }
+        },
+        {
+          "id": "D",
+          "text": "世界得有反应，不然多没意思",
+          "scores": { "EMO": 2, "AFF": 1, "RHY": 1 }
+        }
+      ]
+    }
+  ],
+  "result_logic": {
+    "method": "distance_match",
+    "description": "先累加用户在六个维度上的总分，再与每个 archetype 的目标分布计算距离，距离最小者为主类型，第二小者为次类型。",
+    "distance_formula_suggestion": "sum(abs(user_score[dim] - archetype_score[dim]))",
+    "show_secondary_type": true,
+    "secondary_type_label": "你也有一点像"
+  }
+}
