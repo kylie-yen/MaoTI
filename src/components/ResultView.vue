@@ -4,6 +4,12 @@ import type { Dimension, Totals } from "@/lib/schema";
 import type { Match } from "@/lib/scoring";
 import ScoreList from "./ScoreList.vue";
 
+const resultImages = import.meta.glob("../../design/*.png", {
+  eager: true,
+  import: "default",
+  query: "?url",
+}) as Record<string, string>;
+
 const props = defineProps<{
   primary: Match;
   secondary: Match | null;
@@ -26,6 +32,12 @@ const shortText = computed(
 
 const tags = computed(() => (main.value.tags ?? []).slice(0, 3));
 
+const resultImage = computed(() => {
+  const id = main.value.id;
+  const key = Object.keys(resultImages).find((path) => path.includes(`/${id}_`));
+  return key ? resultImages[key] : "";
+});
+
 const secondaryText = computed(
   () =>
     props.secondary?.archetype.short_description
@@ -36,11 +48,15 @@ const secondaryText = computed(
 
 <template>
   <section class="result-view view active" aria-labelledby="result-heading">
-    <div class="result-layout">
-      <article class="card result-card">
+    <article class="result-feature">
+      <div v-if="resultImage" class="result-artwork">
+        <img :src="resultImage" :alt="`${main.cat_type ?? '猫'}原型插画：${main.name}`" />
+      </div>
+
+      <div class="result-intro">
         <div class="result-topline">
-          <span class="result-kicker">匹配结果</span>
-          <span class="result-distance">与猫格原型的距离值：{{ primary.distance }}</span>
+          <p class="result-kicker">本次测试结果</p>
+          <p class="result-distance">匹配距离 {{ primary.distance }}</p>
         </div>
 
         <h1 id="result-heading" class="result-title">你是 {{ main.name }}</h1>
@@ -53,9 +69,24 @@ const secondaryText = computed(
         <p class="result-text">{{ main.full_description ?? "" }}</p>
 
         <div v-if="main.share_text" class="quote">“{{ main.share_text }}”</div>
+      </div>
+    </article>
 
-        <div class="secondary-card">
-          <p class="secondary-title">{{ secondaryLabel }}</p>
+    <div class="result-details">
+      <section class="result-panel result-score-panel" aria-labelledby="scores-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="result-kicker">你的回答画像</p>
+            <h2 id="scores-heading">六维落点</h2>
+          </div>
+          <p class="panel-note">数值显示你在每个维度的倾向。</p>
+        </div>
+        <ScoreList :dimensions="dimensions" :totals="totals" />
+      </section>
+
+      <section class="result-panel result-secondary-panel" aria-labelledby="secondary-heading">
+        <p id="secondary-heading" class="secondary-title">{{ secondaryLabel }}</p>
+        <div class="secondary-content">
           <template v-if="secondary">
             <p class="secondary-name">{{ secondary.archetype.name }}</p>
             <p class="secondary-text">{{ secondaryText }}</p>
@@ -65,27 +96,17 @@ const secondaryText = computed(
             <p class="secondary-text">次类型暂时没有足够接近的匹配。</p>
           </template>
         </div>
+        <p class="match-method">以六个维度的总分与原型画像比较，距离越小，匹配越接近。</p>
+      </section>
+    </div>
 
-        <div class="result-actions">
-          <button class="button" type="button" @click="emit('restart')">再测一次</button>
-          <button class="ghost-button" type="button" @click="emit('home')">回到首页</button>
-        </div>
+    <div class="result-footer">
+      <div class="result-actions">
+        <button class="button" type="button" @click="emit('restart')">再测一次</button>
+        <button class="ghost-button" type="button" @click="emit('home')">回到首页</button>
+      </div>
 
-        <p class="footer-note">{{ disclaimer }}</p>
-      </article>
-
-      <aside class="result-aside" aria-label="六维结果说明">
-        <div class="result-side-card">
-          <h3 class="side-title">你的六维落点</h3>
-          <ScoreList :dimensions="dimensions" :totals="totals" />
-        </div>
-        <div class="result-side-card">
-          <h3 class="side-title">匹配说明</h3>
-          <p class="side-copy">
-            这一版按六个维度的总分与猫格原型画像做距离比较，差值越小，说明你越像那只猫。
-          </p>
-        </div>
-      </aside>
+      <p class="footer-note">{{ disclaimer }}</p>
     </div>
   </section>
 </template>
