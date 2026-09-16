@@ -1,0 +1,30 @@
+# 部署到服务器时使用：在 deploy/ 目录下执行 docker compose up -d --build
+#
+# 宿主机 80 端口已经被 front-demo 占用，这里用 8080，与其它容器互不干扰。
+# 访问地址：http://<服务器公网IP>:8080
+
+services:
+  maoti:
+    build:
+      # 构建上下文是仓库根目录，Dockerfile 在 deploy/ 下
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: maoti:latest
+    container_name: maoti
+    restart: unless-stopped
+
+    ports:
+      - "8080:80"
+
+    volumes:
+      # 题库热更新：挂整个 public/ 目录（不是单个文件），
+      # 服务器上 git pull 之后刷新浏览器就能生效，不用重建镜像。
+      # 想固定用镜像内自带的题库，删掉这两行即可。
+      - ../public:/usr/share/nginx/html/mnt:ro
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/data.json"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

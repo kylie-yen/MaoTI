@@ -3,7 +3,7 @@
     "name": "MaoTI",
     "version": "v1",
     "language": "zh-CN",
-    "description": "一款以“假如你本来就是一只猫”为设定的娱乐型人格测试，结果形式为“性格特征 + 猫类型”。",
+    "description": "你本来就是一只猫",
     "disclaimer": "本测试仅供娱乐，不具备专业心理测评效力。结果偏向猫格气质映射，请勿用于严肃判断自己或他人。"
   },
   "dimensions": [

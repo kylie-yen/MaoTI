@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.gitignore
+.vite
+*.tsbuildinfo
+*.log
+designing
+README.md
+deploy/docker-compose.yml
